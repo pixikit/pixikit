@@ -1,6 +1,6 @@
 # PixiKit
 
-Free components and 10 animation effects for [shadcn/ui](https://ui.shadcn.com), on one theme you make your own. Tailwind CSS 4, Radix, light and dark.
+Free components and 12 animation effects for [shadcn/ui](https://ui.shadcn.com), on one theme you make your own. Tailwind CSS 4, Radix, light and dark.
 
 See every effect live at **[pixikit.com/effects](https://pixikit.com/effects)**.
 
@@ -33,6 +33,8 @@ Animation that does a job, installed to `components/effects`.
 | [Shine](https://pixikit.com/r/shine.json) | A sweep of light across the main call to action, on hover or every few seconds. | `shine` |
 | [Spotlight](https://pixikit.com/r/spotlight.json) | A soft light that follows the pointer across a card, so a grid of features answers the mouse. | `spotlight` |
 | [Tilt](https://pixikit.com/r/tilt.json) | A card that leans toward the pointer, for a product shot or a device frame. | `tilt` |
+| [Split flap](https://pixikit.com/r/split-flap.json) | Text on flip tiles that run through the alphabet and land on their letters, like a departures board: opening hours, the next free slot. | `split-flap` |
+| [Odometer](https://pixikit.com/r/odometer.json) | A number whose digits roll into place on wheels the first time it comes into view. | `odometer` |
 | [Aurora](https://pixikit.com/r/aurora.json) | A slow, quiet field of the brand’s colours behind a hero or a call to action. | `aurora` |
 
 ### Components
