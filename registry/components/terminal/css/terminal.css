@@ -1,0 +1,100 @@
+@layer components {
+  .pk-terminal {
+    width: 100%;
+    max-width: var(--tm-width);
+    overflow: hidden;
+    border: 1px solid var(--tm-border);
+    border-radius: 0.75rem;
+    background-color: var(--tm-bg);
+    color: var(--tm-text);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: var(--tm-size);
+    line-height: 1.8;
+    text-shadow: var(--tm-glow);
+  }
+
+  .pk-terminal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.75em 0.9em;
+    border-bottom: 1px solid var(--tm-border);
+    background-color: var(--tm-bar);
+    color: var(--tm-muted);
+    font-size: 0.88em;
+    line-height: 1;
+  }
+
+  .pk-terminal__dot {
+    flex-shrink: 0;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--tm-dot);
+  }
+
+  .pk-terminal__title {
+    margin-inline-start: 0.6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-terminal__body {
+    overflow-x: auto;
+    padding: 0.9em 1.2em 1em;
+  }
+
+  .pk-terminal__line {
+    white-space: pre;
+    transition-property: opacity, transform;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-terminal__line--command {
+    color: var(--tm-command);
+  }
+
+  .pk-terminal__line--muted {
+    color: var(--tm-muted);
+  }
+
+  .pk-terminal__prompt {
+    color: var(--tm-prompt);
+  }
+
+  .pk-terminal__check {
+    color: var(--tm-success);
+  }
+
+  .pk-terminal__caret {
+    display: inline-block;
+    width: 0.14em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    background-color: var(--tm-cursor);
+  }
+
+  .pk-terminal__rest {
+    visibility: hidden;
+  }
+
+  .pk-terminal__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-terminal__line {
+      transition-property: none;
+    }
+  }
+}

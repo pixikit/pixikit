@@ -1,0 +1,76 @@
+import type { ItemMeta } from '../../types';
+
+export default {
+  name: 'countdown',
+  title: 'Countdown',
+  description: 'Days, hours, minutes and seconds to a date in tiles, each digit rolling like an odometer as it changes.',
+  kind: 'component',
+  category: 'data',
+  categories: ['data'],
+  access: 'free',
+  order: 4,
+  prompt:
+    'Use <Countdown to="2027-03-01T09:00:00Z" /> for a launch, an offer or an event; pass the end as an ISO string with a time zone, a Date or a timestamp. Translate the tiles with labels (an object or a list: days, hours, minutes, seconds), size them with fontSize, turn off showDays for anything under a day or two, and use onComplete to swap the page to its next state. It renders a placeholder on the server and starts after mount, so it is safe in server-rendered pages.',
+  dependencies: [],
+  registryDependencies: [],
+  files: [{ source: 'countdown.tsx', target: 'components/pixikit/countdown.tsx' }],
+  component: 'Countdown',
+  props: [
+    {
+      name: 'to',
+      type: 'Date | string | number',
+      optional: true,
+      description: 'The moment it counts down to: a Date, a date string or a timestamp in milliseconds. Left out, it counts down from about three and a half days, for previews.',
+      control: { type: 'text' },
+    },
+    {
+      name: 'labels',
+      type: 'CountdownLabels | string[]',
+      optional: true,
+      description: "The words under the tiles, in the page's language: an object, or a list in the order days, hours, minutes, seconds.",
+      default: ['days', 'hours', 'min', 'sec'],
+      control: { type: 'list' },
+    },
+    {
+      name: 'showDays',
+      type: 'boolean',
+      optional: true,
+      description: 'A tile for days. Off, the hours run past 24.',
+      default: true,
+      control: { type: 'switch' },
+    },
+    {
+      name: 'onComplete',
+      type: '() => void',
+      optional: true,
+      description: 'Called once when the countdown reaches zero.',
+      control: null,
+    },
+    {
+      name: 'fontSize',
+      type: 'number',
+      optional: true,
+      description: 'The size of the digits in pixels; the tiles grow with them and shrink to fit a narrow container.',
+      default: 48,
+      control: { type: 'slider', min: 16, max: 160, step: 2, unit: 'px' },
+    },
+    {
+      name: 'fontFamily',
+      type: 'string',
+      optional: true,
+      description: 'The font, as a CSS font-family; `inherit` follows the page.',
+      default: 'inherit',
+      control: {
+        type: 'select',
+        options: [
+          'inherit',
+          'ui-sans-serif, system-ui, sans-serif',
+          'ui-serif, Georgia, serif',
+          'ui-monospace, SFMono-Regular, Menlo, monospace',
+          'ui-rounded, system-ui, sans-serif',
+        ],
+      },
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;

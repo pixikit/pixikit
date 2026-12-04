@@ -1,0 +1,70 @@
+@layer components {
+  .pk-aurora {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    background-color: var(--background);
+  }
+
+  .pk-aurora--width {
+    width: min(100%, var(--pk-aurora-width));
+  }
+
+  .pk-aurora--height {
+    display: grid;
+    place-items: center;
+    min-height: var(--pk-aurora-height);
+  }
+
+  .pk-aurora__sky {
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+  }
+
+  .pk-aurora__blob {
+    position: absolute;
+    width: 55%;
+    height: 70%;
+    border-radius: calc(infinity * 1px);
+    animation: pk-aurora-drift var(--pk-aurora-pace) ease-in-out var(--pk-aurora-delay) infinite alternate;
+  }
+
+  .pk-aurora__blob--reverse {
+    animation-direction: alternate-reverse;
+  }
+
+  .pk-aurora__copy {
+    padding-inline: 1.5rem;
+    text-align: center;
+  }
+
+  .pk-aurora__title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+  }
+
+  .pk-aurora__text {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-aurora__blob {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-aurora-drift {
+  to {
+    transform: translate(28%, 18%) scale(1.3);
+  }
+}

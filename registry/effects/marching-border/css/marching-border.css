@@ -1,0 +1,70 @@
+@layer components {
+  .pk-marching-border {
+    position: relative;
+  }
+
+  .pk-marching-border--width {
+    width: min(100%, var(--pk-marching-border-width));
+  }
+
+  .pk-marching-border--height {
+    display: grid;
+    min-height: var(--pk-marching-border-height);
+  }
+
+  .pk-marching-border__label {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+  }
+
+  .pk-marching-border__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .pk-marching-border__dashes {
+    animation: pk-marching-border-march var(--pk-marching-border-time) linear infinite;
+  }
+
+  .pk-marching-border--paused .pk-marching-border__dashes {
+    animation-play-state: paused;
+  }
+
+  .pk-marching-border__corner {
+    position: absolute;
+    pointer-events: none;
+    animation: pk-marching-border-corner 0.4s ease-out 0.15s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-marching-border__dashes {
+      animation: none;
+    }
+
+    .pk-marching-border__corner {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-marching-border-march {
+  to {
+    stroke-dashoffset: var(--pk-marching-border-step);
+  }
+}
+
+@keyframes pk-marching-border-corner {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}

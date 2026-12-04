@@ -14,7 +14,8 @@ export type Kind =
 
 /** How the customize panel edits a prop. */
 export type Control = {
-  type: 'text' | 'select' | 'color' | 'colors' | 'slider' | 'switch' | 'file';
+  /** `list` edits a `string[]` as comma-separated text. */
+  type: 'text' | 'list' | 'select' | 'color' | 'colors' | 'slider' | 'switch' | 'file';
   /** For `select`. */
   options?: (string | number)[];
   /** For `slider`. */
@@ -39,6 +40,18 @@ export type Prop = {
   control: Control | null;
 };
 
+/** One step of a card thumbnail's demo; points are 0..100 of the card's art box. */
+export type ThumbStep =
+  | { type: 'move'; from: [number, number]; to: [number, number]; ms: number }
+  | { type: 'click'; at: [number, number] }
+  | { type: 'wait'; ms: number };
+
+/** How a card shows the item small: prop overrides, and a demo played on hover with real pointer events. */
+export type Thumb = {
+  props?: Record<string, unknown>;
+  script?: ThumbStep[];
+};
+
 export type ItemMeta = {
   /** The registry name: `<name>.json`, unique across the registry. */
   name: string;
@@ -53,6 +66,16 @@ export type ItemMeta = {
   access: 'free' | 'pro';
   /** Its place among the items of its kind (blocks: of its category). */
   order: number;
+  /** A draft is checked but left out of every build unless it runs with `--drafts`. Default `published`. */
+  status?: 'draft' | 'published';
+  /** Pro even where the free rule would make it free. */
+  pro?: true;
+  /** A short instruction an agent follows to use the item: how to shape it, which props matter. */
+  prompt?: string;
+  /** The small version item cards render. */
+  thumb?: Thumb;
+  /** Props the item's page opens with for a beat before its own, so an item that only moves on a change plays once. */
+  intro?: Record<string, unknown>;
   /** A marketing block's name inside its category, e.g. `Centered`. */
   label?: string;
   /** An application block's entry in the catalogue's showcase. */

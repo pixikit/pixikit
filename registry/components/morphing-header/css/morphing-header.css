@@ -1,0 +1,95 @@
+@layer components {
+  .pk-morphing-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    padding-inline: 0.5rem;
+    font-size: var(--mh-font);
+    container-type: inline-size;
+  }
+
+  .pk-morphing-header__bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    max-width: 100%;
+    height: var(--mh-height);
+    margin-inline: auto;
+    padding-inline: 1.1em;
+    border: 1px solid transparent;
+    background-color: transparent;
+    transition-property: max-width, height, margin, border-radius, background-color, border-color, backdrop-filter;
+    transition-duration: 500ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .pk-morphing-header__bar--floating {
+    max-width: var(--mh-max);
+    height: calc(var(--mh-height) - 8px);
+    border-color: var(--border);
+    background-color: color-mix(in oklab, var(--background) 85%, transparent);
+  }
+
+  .pk-morphing-header__brand {
+    flex-shrink: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pk-morphing-header__links {
+    display: none;
+    flex: 1 1 0%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.4em;
+    min-width: 0;
+    height: 1.5em;
+    margin-inline-start: auto;
+    overflow: hidden;
+    line-height: 1.5em;
+    color: var(--muted-foreground);
+  }
+
+  .pk-morphing-header__link {
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms;
+  }
+
+  .pk-morphing-header__link:hover {
+    color: var(--foreground);
+  }
+
+  .pk-morphing-header__cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 2.2em;
+    margin-inline-start: auto;
+    padding-inline: 0.9em;
+    border-radius: 0.5rem;
+    background-color: var(--foreground);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--background);
+    text-decoration: none;
+  }
+
+  @container (min-width: 28rem) {
+    .pk-morphing-header__links {
+      display: flex;
+    }
+
+    .pk-morphing-header__cta {
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-morphing-header__bar {
+      transition-property: none;
+    }
+  }
+}

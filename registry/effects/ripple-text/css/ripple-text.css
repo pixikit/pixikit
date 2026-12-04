@@ -1,0 +1,15 @@
+@layer components {
+  .pk-ripple-text {
+    position: relative;
+    width: min(100%, var(--pk-ripple-text-width));
+    height: var(--pk-ripple-text-height);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pk-ripple-text__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

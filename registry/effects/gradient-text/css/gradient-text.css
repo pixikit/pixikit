@@ -1,0 +1,49 @@
+@property --pk-gradient-text-shift {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@layer components {
+  .pk-gradient-text {
+    font-size: min(var(--pk-gradient-text-size), 13vw);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .pk-gradient-text--pan {
+    animation: pk-gradient-text-pan var(--pk-gradient-text-duration) linear infinite;
+  }
+
+  .pk-gradient-text--shine {
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    animation: pk-gradient-text-shine var(--pk-gradient-text-duration) ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-gradient-text--pan,
+    .pk-gradient-text--shine {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-gradient-text-pan {
+  to {
+    --pk-gradient-text-shift: 300%;
+  }
+}
+
+@keyframes pk-gradient-text-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  50%,
+  100% {
+    background-position: 0 0;
+  }
+}

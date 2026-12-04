@@ -1,0 +1,301 @@
+@layer components {
+  .pk-prop-controls {
+    display: grid;
+    width: 100%;
+    max-width: var(--pc-width);
+    container-type: inline-size;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--muted) 40%, transparent);
+  }
+
+  .pk-prop-controls__slot {
+    min-width: 0;
+  }
+
+  @container (min-width: 408px) {
+    .pk-prop-controls__slot[data-wide] {
+      grid-column: span 2;
+    }
+  }
+
+  .pk-prop-controls__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    height: 42px;
+    padding-inline: 0.75rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--background);
+    font-size: 13px;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+
+  .pk-prop-controls__cell:hover {
+    border-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  }
+
+  .pk-prop-controls__cell:focus-within {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 20%, transparent);
+  }
+
+  .pk-prop-controls__cell--slider {
+    overflow: hidden;
+    padding-inline-end: 0.75rem;
+    cursor: ew-resize;
+    background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--border) calc(10% - 1px) 10%);
+    background-size: 100% 10px;
+    background-position: 0 50%;
+    background-repeat: no-repeat;
+  }
+
+  .pk-prop-controls__label {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+
+  .pk-prop-controls__label--over {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .pk-prop-controls__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    background: var(--muted);
+    box-shadow: inset -2px 0 0 var(--foreground);
+    pointer-events: none;
+  }
+
+  [dir='rtl'] .pk-prop-controls__fill {
+    box-shadow: inset 2px 0 0 var(--foreground);
+  }
+
+  .pk-prop-controls__value {
+    position: relative;
+    margin-inline-start: auto;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--foreground);
+    pointer-events: none;
+  }
+
+  .pk-prop-controls__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    opacity: 0;
+  }
+
+  .pk-prop-controls__color {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-inline-start: auto;
+  }
+
+  .pk-prop-controls__swatch {
+    position: relative;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+  }
+
+  .pk-prop-controls__picker {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .pk-prop-controls__hex {
+    width: 78px;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 7px;
+    background: var(--muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    color: var(--foreground);
+    outline: none;
+  }
+
+  .pk-prop-controls__swatches {
+    display: flex;
+    gap: 0.25rem;
+    min-width: 0;
+    margin-inline-start: auto;
+    overflow: hidden;
+  }
+
+  .pk-prop-controls__count {
+    flex-shrink: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-prop-controls__steppers {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.125rem;
+  }
+
+  .pk-prop-controls__icon-button {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-prop-controls__icon-button:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  .pk-prop-controls__icon-button:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-prop-controls__icon-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    background: transparent;
+  }
+
+  .pk-prop-controls__icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .pk-prop-controls__select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+
+  .pk-prop-controls__native {
+    min-width: 0;
+    height: 30px;
+    padding-inline: 0.5rem 1.5rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--foreground);
+    cursor: pointer;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .pk-prop-controls__native:hover {
+    background: var(--muted);
+  }
+
+  .pk-prop-controls__option {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .pk-prop-controls__chevron {
+    position: absolute;
+    inset-inline-end: 0.375rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  .pk-prop-controls__switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 34px;
+    height: 1.25rem;
+    margin-inline: auto 0.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+    cursor: pointer;
+    outline: none;
+    transition: background-color 150ms;
+  }
+
+  .pk-prop-controls__switch--on {
+    background: var(--foreground);
+  }
+
+  .pk-prop-controls__knob {
+    position: absolute;
+    top: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background: var(--background);
+    transition: transform 150ms;
+  }
+
+  .pk-prop-controls__switch--on .pk-prop-controls__knob {
+    transform: translateX(0.875rem);
+  }
+
+  [dir='rtl'] .pk-prop-controls__switch--on .pk-prop-controls__knob {
+    transform: translateX(-0.875rem);
+  }
+
+  .pk-prop-controls__text {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 0.375rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    text-align: end;
+    color: var(--foreground);
+    outline: none;
+  }
+
+  .pk-prop-controls__text:focus {
+    background: var(--muted);
+  }
+}
