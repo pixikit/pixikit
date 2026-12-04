@@ -1,0 +1,118 @@
+@layer components {
+  .pk-tour-tabs {
+    width: 100%;
+    max-width: var(--pk-tour-tabs-width);
+    font-size: var(--pk-tour-tabs-size);
+  }
+
+  .pk-tour-tabs--vertical {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1.1em;
+  }
+
+  .pk-tour-tabs__list {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+
+  .pk-tour-tabs__list--vertical {
+    flex-direction: column;
+    overflow: visible;
+    border-bottom: 0;
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .pk-tour-tabs__tab {
+    position: relative;
+    flex: 1 1 0%;
+    height: 2.75em;
+    padding: 0 0.9em;
+    border: 0;
+    border-radius: calc(var(--radius) - 2px);
+    background: transparent;
+    font: inherit;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-tour-tabs__tab:hover,
+  .pk-tour-tabs__tab--active {
+    color: var(--foreground);
+  }
+
+  .pk-tour-tabs__tab--active {
+    font-weight: 500;
+  }
+
+  .pk-tour-tabs__tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+
+  .pk-tour-tabs__tab--vertical {
+    flex: none;
+    height: 2.4em;
+    text-align: start;
+  }
+
+  .pk-tour-tabs__fill {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 0.125rem;
+    background: var(--foreground);
+    pointer-events: none;
+    transform-origin: left;
+  }
+
+  [dir='rtl'] .pk-tour-tabs__fill {
+    transform-origin: right;
+  }
+
+  .pk-tour-tabs__fill--vertical {
+    top: 0;
+    bottom: 0;
+    inset-inline-start: -1px;
+    inset-inline-end: auto;
+    width: 0.125rem;
+    height: auto;
+    transform-origin: top;
+  }
+
+  [dir='rtl'] .pk-tour-tabs__fill--vertical {
+    transform-origin: top;
+  }
+
+  .pk-tour-tabs__fill--empty {
+    scale: 0 1;
+  }
+
+  .pk-tour-tabs__fill--vertical.pk-tour-tabs__fill--empty {
+    scale: 1 0;
+  }
+
+  .pk-tour-tabs__panel {
+    min-height: var(--pk-tour-tabs-height);
+    padding: 0.95em 1.15em;
+    border: 1px solid var(--border);
+    border-radius: 0.75em;
+    background: var(--card);
+    line-height: 1.625;
+    color: var(--muted-foreground);
+    outline: none;
+  }
+
+  .pk-tour-tabs__panel:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-tour-tabs__panel--below {
+    margin-top: 0.9em;
+  }
+}

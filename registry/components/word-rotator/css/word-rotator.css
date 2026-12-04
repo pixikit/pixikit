@@ -1,0 +1,55 @@
+@layer components {
+  .pk-word-rotator {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  .pk-word-rotator--sized {
+    font-size: min(var(--pk-word-rotator-size), 13cqi);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .pk-word-rotator__word {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
+    white-space: nowrap;
+  }
+
+  .pk-word-rotator__word--active {
+    position: relative;
+  }
+
+  .pk-word-rotator__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  .pk-word-rotator__icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-word-rotator__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

@@ -1,0 +1,136 @@
+@layer components {
+  .pk-split-flap {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    container-type: inline-size;
+  }
+
+  .pk-split-flap__board {
+    display: flex;
+    gap: calc(var(--pk-split-flap-u) * 0.1);
+  }
+
+  .pk-split-flap__tile {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: calc(var(--pk-split-flap-u) * 0.72);
+    height: var(--pk-split-flap-u);
+    border-radius: calc(var(--pk-split-flap-u) * 0.13);
+    font-size: calc(var(--pk-split-flap-u) * 0.6);
+    perspective: calc(var(--pk-split-flap-u) * 5);
+  }
+
+  .pk-split-flap__half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .pk-split-flap__half--top {
+    top: 0;
+    transform-origin: bottom;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+
+  .pk-split-flap__half--bottom {
+    bottom: 0;
+    transform-origin: top;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  .pk-split-flap__half--top.pk-split-flap__half--flap {
+    z-index: 2;
+    animation: pk-split-flap-top var(--pk-split-flap-half) ease-in both;
+  }
+
+  .pk-split-flap__half--bottom.pk-split-flap__half--flap {
+    z-index: 1;
+    animation: pk-split-flap-bottom var(--pk-split-flap-half) ease-out var(--pk-split-flap-half) both;
+  }
+
+  .pk-split-flap__glyph {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: grid;
+    height: 200%;
+    place-items: center;
+    line-height: 1;
+  }
+
+  .pk-split-flap__half--bottom .pk-split-flap__glyph {
+    top: -100%;
+  }
+
+  .pk-split-flap__shade {
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    opacity: 0;
+  }
+
+  .pk-split-flap__half--top .pk-split-flap__shade {
+    animation: pk-split-flap-shade var(--pk-split-flap-half) ease-in both;
+  }
+
+  .pk-split-flap__half--bottom .pk-split-flap__shade {
+    animation: pk-split-flap-shade var(--pk-split-flap-half) ease-out var(--pk-split-flap-half) reverse both;
+  }
+
+  .pk-split-flap__hinge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    z-index: 3;
+    height: 1px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    background-color: rgb(0 0 0 / 0.4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-split-flap__half {
+      animation: none;
+    }
+
+    .pk-split-flap__shade {
+      display: none;
+    }
+  }
+}
+
+@keyframes pk-split-flap-top {
+  from {
+    transform: rotateX(0);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes pk-split-flap-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes pk-split-flap-shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,79 @@
+@layer components {
+  .pk-time-scrubber {
+    position: relative;
+    width: 100%;
+    max-width: var(--ts-width);
+    height: calc(2.2em + var(--ts-height) + 28px);
+    border-radius: 10px;
+    font-size: var(--ts-size);
+    cursor: crosshair;
+    touch-action: pan-y;
+    outline: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pk-time-scrubber:focus-visible {
+    box-shadow:
+      0 0 0 4px var(--background),
+      0 0 0 6px var(--ring);
+  }
+
+  .pk-time-scrubber__band {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(2.2em + 8px);
+    height: var(--ts-height);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  .pk-time-scrubber__ticks {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(2.2em + var(--ts-height) + 18px);
+    height: 0.375rem;
+  }
+
+  .pk-time-scrubber__tick {
+    position: absolute;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .pk-time-scrubber__cursor {
+    position: absolute;
+    top: 2.2em;
+    width: 0.125rem;
+    height: calc(var(--ts-height) + 16px);
+    border-radius: 9999px;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .pk-time-scrubber__label {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    height: 1.9em;
+    margin-bottom: 0.25em;
+    padding: 0 0.6em;
+    border-radius: 0.4em;
+    background: var(--foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--background);
+  }
+
+  .pk-time-scrubber__label--flip {
+    right: 0;
+    left: auto;
+  }
+}

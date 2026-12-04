@@ -1,0 +1,142 @@
+@layer components {
+  .pk-demo-cursor {
+    position: relative;
+    width: 100%;
+    max-width: var(--dc-width);
+  }
+
+  .pk-demo-cursor__scene {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: var(--dc-height);
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background-color: var(--card);
+    font-size: 15px;
+    color: var(--foreground);
+  }
+
+  .pk-demo-cursor__heading {
+    align-self: flex-start;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.375;
+    font-weight: 600;
+  }
+
+  .pk-demo-cursor__options {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .pk-demo-cursor__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+
+  .pk-demo-cursor__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demo-cursor__switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+    cursor: pointer;
+    transition: background-color 200ms;
+  }
+
+  .pk-demo-cursor__switch--on {
+    background-color: var(--foreground);
+  }
+
+  .pk-demo-cursor__knob {
+    position: absolute;
+    top: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background-color: var(--background);
+    transition: transform 200ms;
+  }
+
+  .pk-demo-cursor__switch--on .pk-demo-cursor__knob {
+    transform: translateX(1rem);
+  }
+
+  [dir='rtl'] .pk-demo-cursor__switch--on .pk-demo-cursor__knob {
+    transform: translateX(-1rem);
+  }
+
+  .pk-demo-cursor__action {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 0.375rem;
+    max-width: 100%;
+    height: 2.25rem;
+    margin-top: auto;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--foreground);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--background);
+    cursor: pointer;
+    transition: background-color 300ms, color 300ms;
+  }
+
+  .pk-demo-cursor__action--done {
+    background-color: #16a34a;
+    color: #fff;
+  }
+
+  .pk-demo-cursor__check {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pk-demo-cursor__action-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-demo-cursor__pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    pointer-events: none;
+    transform-origin: top left;
+    transition-property: transform, opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-demo-cursor[data-story-reset] .pk-demo-cursor__pointer,
+  .pk-demo-cursor[data-story-reset] .pk-demo-cursor__switch,
+  .pk-demo-cursor[data-story-reset] .pk-demo-cursor__knob,
+  .pk-demo-cursor[data-story-reset] .pk-demo-cursor__action {
+    transition-property: none;
+  }
+}

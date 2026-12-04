@@ -1,0 +1,67 @@
+@property --pk-border-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  .pk-border-beam {
+    position: relative;
+    border-style: solid;
+    border-color: var(--border);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  .pk-border-beam__beam {
+    position: absolute;
+    pointer-events: none;
+    border-radius: inherit;
+    animation: pk-border-beam-spin var(--pk-border-beam-duration) linear infinite;
+  }
+
+  .pk-border-beam--width {
+    width: min(100%, var(--pk-border-beam-width));
+  }
+
+  .pk-border-beam--height {
+    display: grid;
+    min-height: var(--pk-border-beam-height);
+  }
+
+  .pk-border-beam__copy {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+  }
+
+  .pk-border-beam__title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .pk-border-beam__text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-border-beam--paused .pk-border-beam__beam {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-border-beam__beam {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-border-beam-spin {
+  to {
+    --pk-border-beam-angle: 360deg;
+  }
+}

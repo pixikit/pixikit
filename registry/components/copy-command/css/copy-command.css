@@ -1,0 +1,116 @@
+@layer components {
+  .pk-copy-command {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--pk-copy-command-width);
+    border: 1px solid var(--border);
+    border-radius: 0.8em;
+    background-color: var(--card);
+    color: var(--foreground);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: var(--pk-copy-command-size);
+    transition-property: border-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-copy-command__tabs {
+    display: flex;
+    gap: 0.15em;
+    overflow-x: auto;
+    padding: 0 0.45em;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875em;
+  }
+
+  .pk-copy-command__tab {
+    margin-bottom: -1px;
+    padding: 0.65em 0.85em 0.5em;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--muted-foreground);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    outline-style: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-copy-command__tab:hover,
+  .pk-copy-command__tab:focus-visible {
+    color: var(--foreground);
+  }
+
+  .pk-copy-command__tab--active {
+    border-bottom-color: var(--foreground);
+    color: var(--foreground);
+  }
+
+  .pk-copy-command__row {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.4em 0.4em 0.4em 1em;
+  }
+
+  .pk-copy-command__code {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.4em 0;
+    font: inherit;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .pk-copy-command__prompt {
+    color: var(--muted-foreground);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pk-copy-command__button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25em;
+    height: 2.25em;
+    padding: 0;
+    border: 0;
+    border-radius: 0.55em;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    outline-style: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pk-copy-command__button:hover {
+    color: var(--foreground);
+  }
+
+  .pk-copy-command__button:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-copy-command__icon {
+    grid-area: 1 / 1;
+    width: 1.1em;
+    height: 1.1em;
+    transition-property: transform, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .pk-copy-command__icon--check {
+    color: oklch(62.7% 0.194 149.214);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-copy-command__icon {
+      transition-property: none;
+    }
+  }
+}

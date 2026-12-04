@@ -1,0 +1,56 @@
+@layer components {
+  .pk-magnetic-grid {
+    position: relative;
+    display: grid;
+  }
+
+  .pk-magnetic-grid--sized {
+    width: min(100%, var(--pk-magnetic-grid-width));
+  }
+
+  .pk-magnetic-grid__cell {
+    position: relative;
+    transition-property: transform;
+    transition-duration: 450ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .pk-magnetic-grid__ring {
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius) + 4px);
+    pointer-events: none;
+    transition-property: opacity;
+    transition-duration: 300ms;
+  }
+
+  .pk-magnetic-grid__tile {
+    display: block;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--card);
+  }
+
+  .pk-magnetic-grid__word {
+    display: grid;
+    place-items: center;
+    height: var(--pk-magnetic-grid-tile);
+    overflow: hidden;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--card);
+    color: var(--foreground);
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-magnetic-grid__cell {
+      transition-property: none;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+@layer components {
+  .pk-dot-wave {
+    position: relative;
+    width: min(100%, var(--pk-dot-wave-width));
+    height: var(--pk-dot-wave-height);
+    pointer-events: none;
+  }
+
+  .pk-dot-wave__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,143 @@
+@layer components {
+  .pk-scanline {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  .pk-scanline--width {
+    width: min(100%, var(--pk-scanline-width));
+  }
+
+  .pk-scanline--height {
+    display: grid;
+    min-height: var(--pk-scanline-height);
+  }
+
+  .pk-scanline__terminal {
+    display: grid;
+    align-content: center;
+    padding: 1.5rem 2rem;
+    background-color: #0a0a0a;
+    color: #d4d4d4;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: 1rem;
+    line-height: 2rem;
+  }
+
+  .pk-scanline__prompt,
+  .pk-scanline__note {
+    color: #737373;
+  }
+
+  .pk-scanline__check {
+    color: #4ade80;
+  }
+
+  .pk-scanline__band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .pk-scanline__band--y {
+    right: 0;
+  }
+
+  .pk-scanline__band--x {
+    bottom: 0;
+  }
+
+  .pk-scanline--always .pk-scanline__band--y {
+    animation: pk-scanline-sweep-y var(--pk-scanline-duration) var(--pk-scanline-easing) var(--pk-scanline-count) both;
+  }
+
+  .pk-scanline--always .pk-scanline__band--x {
+    animation: pk-scanline-sweep-x var(--pk-scanline-duration) var(--pk-scanline-easing) var(--pk-scanline-count) both;
+  }
+
+  .pk-scanline--hover .pk-scanline__band {
+    opacity: 0;
+  }
+
+  .pk-scanline--hover:hover .pk-scanline__band,
+  .pk-scanline--hover:focus-within .pk-scanline__band {
+    opacity: 1;
+  }
+
+  .pk-scanline--hover:hover .pk-scanline__band--y,
+  .pk-scanline--hover:focus-within .pk-scanline__band--y {
+    animation: pk-scanline-sweep-y var(--pk-scanline-duration) var(--pk-scanline-easing) var(--pk-scanline-count) both;
+  }
+
+  .pk-scanline--hover:hover .pk-scanline__band--x,
+  .pk-scanline--hover:focus-within .pk-scanline__band--x {
+    animation: pk-scanline-sweep-x var(--pk-scanline-duration) var(--pk-scanline-easing) var(--pk-scanline-count) both;
+  }
+
+  .pk-scanline__glow {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pk-scanline__edge {
+    position: absolute;
+  }
+
+  .pk-scanline__edge--down,
+  .pk-scanline__edge--up {
+    left: 0;
+    right: 0;
+    height: 2px;
+  }
+
+  .pk-scanline__edge--down {
+    bottom: 0;
+  }
+
+  .pk-scanline__edge--up {
+    top: 0;
+  }
+
+  .pk-scanline__edge--left,
+  .pk-scanline__edge--right {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+  }
+
+  .pk-scanline__edge--right {
+    right: 0;
+  }
+
+  .pk-scanline__edge--left {
+    left: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-scanline__band {
+      display: none;
+    }
+  }
+}
+
+@keyframes pk-scanline-sweep-y {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(var(--pk-scanline-travel));
+  }
+}
+
+@keyframes pk-scanline-sweep-x {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(var(--pk-scanline-travel));
+  }
+}

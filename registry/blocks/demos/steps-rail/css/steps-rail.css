@@ -1,0 +1,613 @@
+@layer components {
+  .pk-demos-steps-rail {
+    width: 100%;
+    padding: 4rem 1rem;
+    color: var(--foreground);
+  }
+
+  .pk-demos-steps-rail__inner {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .pk-demos-steps-rail__header {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .pk-demos-steps-rail__title {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pk-demos-steps-rail__description {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+
+  .pk-demos-steps-rail__list {
+    --pk-dot: 32px;
+    display: grid;
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Below lg the rail runs down the left, each card beside its node. */
+  .pk-demos-steps-rail__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--pk-dot) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .pk-demos-steps-rail__track,
+  .pk-demos-steps-rail__fill {
+    position: absolute;
+    left: calc(var(--pk-dot) / 2 - 1px);
+    top: calc(var(--pk-dot) / 2);
+    width: 2px;
+    height: calc(100% + 1rem);
+    border-radius: 9999px;
+  }
+
+  .pk-demos-steps-rail__track {
+    background: var(--border);
+  }
+
+  .pk-demos-steps-rail__fill {
+    background: var(--pk-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .pk-demos-steps-rail__node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: var(--pk-dot);
+    height: var(--pk-dot);
+    border: 1.5px solid var(--border);
+    border-radius: 9999px;
+    background: var(--card);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+    padding: 0.625rem 0.625rem 18px;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    transform: translateY(6px);
+  }
+
+  .pk-demos-steps-rail__item--on .pk-demos-steps-rail__node {
+    animation: pk-demos-steps-rail-node 0.5s both;
+  }
+
+  .pk-demos-steps-rail__item--on .pk-demos-steps-rail__fill {
+    animation: pk-demos-steps-rail-rail-v 0.7s ease-in-out both;
+  }
+
+  .pk-demos-steps-rail__item--on .pk-demos-steps-rail__card {
+    animation: pk-demos-steps-rail-card 0.5s both;
+  }
+
+  .pk-demos-steps-rail__art,
+  .pk-demos-steps-rail__words {
+    opacity: 0.4;
+  }
+
+  .pk-demos-steps-rail__item--on .pk-demos-steps-rail__art,
+  .pk-demos-steps-rail__item--on .pk-demos-steps-rail__words {
+    animation: pk-demos-steps-rail-fade 0.5s both;
+  }
+
+  .pk-demos-steps-rail__art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--pk-art-h);
+    padding: 0.625rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--background);
+  }
+
+  .pk-demos-steps-rail__words {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding-inline: 0.375rem;
+  }
+
+  .pk-demos-steps-rail__step-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .pk-demos-steps-rail__step-text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  /* The drawn screens */
+  .pk-demos-steps-rail__screen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+    max-width: 240px;
+    padding: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--foreground);
+  }
+
+  .pk-demos-steps-rail__screen--console {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .pk-demos-steps-rail__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__brand-mark {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 4px;
+    background: var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__heading {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .pk-demos-steps-rail__group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .pk-demos-steps-rail__label {
+    font-size: 9px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__label--tight {
+    margin-bottom: -3px;
+  }
+
+  .pk-demos-steps-rail__field {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.25rem;
+    padding: 0 7px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+  }
+
+  .pk-demos-steps-rail__field--secret {
+    letter-spacing: 1px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__icon {
+    flex-shrink: 0;
+    width: 11px;
+    height: 11px;
+  }
+
+  .pk-demos-steps-rail__button {
+    margin-top: 0.125rem;
+    padding: 0.25rem 0;
+    border-radius: 5px;
+    background: var(--pk-accent);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+  }
+
+  .pk-demos-steps-rail__segments {
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__segment {
+    flex: 1;
+    padding: 3px 0;
+    border-radius: 4px;
+    font-size: 9.5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .pk-demos-steps-rail__segment--on {
+    background: color-mix(in oklab, var(--pk-accent) 14%, var(--background));
+    font-weight: 600;
+    color: var(--pk-accent);
+    box-shadow: inset 0 0 0 1px var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__chips {
+    display: flex;
+    gap: 5px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__chip {
+    padding: 3px 11px;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: 9.5px;
+  }
+
+  .pk-demos-steps-rail__chip--on {
+    border-color: var(--pk-accent);
+    font-weight: 600;
+    color: var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem;
+  }
+
+  .pk-demos-steps-rail__tag {
+    padding: 0.125rem 7px;
+    border-radius: 0.375rem;
+    background: color-mix(in oklab, var(--pk-accent) 14%, var(--card));
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__due {
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__amount {
+    margin-right: 3px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+  }
+
+  .pk-demos-steps-rail__url {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.375rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in oklab, var(--muted) 50%, var(--card));
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 8.5px;
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__lock {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    color: #16a34a;
+  }
+
+  .pk-demos-steps-rail__url-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-demos-steps-rail__console {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    min-height: 118px;
+  }
+
+  .pk-demos-steps-rail__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem 0.375rem;
+    border-right: 1px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .pk-demos-steps-rail__workspace {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0.25rem;
+    padding: 3px 5px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .pk-demos-steps-rail__workspace-mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__nav {
+    padding: 0.125rem 5px;
+    border-radius: 4px;
+    font-size: 9.5px;
+  }
+
+  .pk-demos-steps-rail__nav--on {
+    background: color-mix(in oklab, var(--pk-accent) 14%, var(--card));
+    color: var(--pk-accent);
+  }
+
+  .pk-demos-steps-rail__main {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0.5rem;
+  }
+
+  .pk-demos-steps-rail__live {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 5px;
+    margin-bottom: 3px;
+    padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+    border: 1px solid rgb(22 163 74 / 0.4);
+    border-radius: 9999px;
+    background: color-mix(in oklab, #16a34a 10%, var(--card));
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #16a34a;
+  }
+
+  .pk-demos-steps-rail__live-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: #16a34a;
+    animation: pk-demos-steps-rail-live 1.6s ease-in-out infinite;
+    animation-play-state: var(--pk-run, running);
+  }
+
+  .pk-demos-steps-rail__line {
+    display: block;
+    height: 7px;
+    border-radius: 3px;
+    background: var(--muted);
+  }
+
+  .pk-demos-steps-rail__line--short {
+    width: 60%;
+  }
+
+  @media (min-width: 40rem) {
+    .pk-demos-steps-rail {
+      padding: 6rem 1.5rem;
+    }
+
+    .pk-demos-steps-rail__title {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .pk-demos-steps-rail__description {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+
+    .pk-demos-steps-rail__list {
+      margin-top: 3.5rem;
+    }
+  }
+
+  @container (min-width: 36rem) {
+    .pk-demos-steps-rail__list {
+      --pk-dot: 36px;
+    }
+
+    .pk-demos-steps-rail__item {
+      column-gap: 0.875rem;
+    }
+
+    .pk-demos-steps-rail__card {
+      gap: 1.25rem;
+      padding: 0.75rem;
+    }
+
+    .pk-demos-steps-rail__card--art {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .pk-demos-steps-rail__words {
+      padding-inline: 0 0.5rem;
+    }
+  }
+
+  /* On a wide container the rail runs across, through every node's centre. */
+  @container (min-width: 56rem) {
+    .pk-demos-steps-rail__item--row-end .pk-demos-steps-rail__track,
+    .pk-demos-steps-rail__item--row-end .pk-demos-steps-rail__fill {
+      display: none;
+    }
+
+    .pk-demos-steps-rail__list {
+      grid-template-columns: repeat(var(--pk-cols), minmax(0, 1fr));
+    }
+
+    .pk-demos-steps-rail__item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .pk-demos-steps-rail__track,
+    .pk-demos-steps-rail__fill {
+      left: 50%;
+      top: calc(var(--pk-dot) / 2 - 1px);
+      width: calc(100% + 1rem);
+      height: 2px;
+    }
+
+    .pk-demos-steps-rail__fill {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .pk-demos-steps-rail__item--on .pk-demos-steps-rail__fill {
+      animation-name: pk-demos-steps-rail-rail;
+    }
+
+    .pk-demos-steps-rail__node {
+      align-self: center;
+    }
+
+    .pk-demos-steps-rail__card,
+    .pk-demos-steps-rail__card--art {
+      display: flex;
+      align-items: stretch;
+      gap: 0.875rem;
+      padding: 0.75rem 0.75rem 1.25rem;
+    }
+
+    .pk-demos-steps-rail__words {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-demos-steps-rail__node {
+      border-color: var(--pk-accent);
+      background: var(--pk-accent);
+      color: #fff;
+    }
+
+    .pk-demos-steps-rail__fill,
+    .pk-demos-steps-rail__card {
+      transform: none;
+    }
+
+    .pk-demos-steps-rail__art,
+    .pk-demos-steps-rail__words {
+      opacity: 1;
+    }
+
+    .pk-demos-steps-rail__live-dot {
+      animation: none;
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-node {
+    50% {
+      transform: scale(1.18);
+    }
+    to {
+      transform: none;
+      background: var(--pk-accent);
+      border-color: var(--pk-accent);
+      color: #fff;
+      box-shadow: 0 0 16px -2px color-mix(in oklab, var(--pk-accent) 70%, transparent);
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-rail {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-rail-v {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-card {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pk-demos-steps-rail-live {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

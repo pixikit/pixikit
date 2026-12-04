@@ -1,0 +1,49 @@
+@layer components {
+  .pk-rolling-number {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-rolling-number--sized {
+    font-size: min(var(--pk-rolling-number-size), 14cqi);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .pk-rolling-number__digits {
+    display: inline-flex;
+    white-space: pre;
+    unicode-bidi: isolate;
+  }
+
+  .pk-rolling-number__column {
+    position: relative;
+    display: inline-block;
+    height: 1lh;
+    overflow-y: clip;
+    vertical-align: top;
+  }
+
+  .pk-rolling-number__strip {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pk-rolling-number__cell {
+    display: block;
+    height: 1lh;
+  }
+
+  .pk-rolling-number__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

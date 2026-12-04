@@ -1,0 +1,48 @@
+@layer components {
+  .pk-dot-matrix {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    container-type: inline-size;
+  }
+
+  .pk-dot-matrix__grid {
+    display: inline-grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(var(--pk-dot-matrix-columns), var(--pk-dot-matrix-dot));
+    gap: calc(var(--pk-dot-matrix-dot) * var(--pk-dot-matrix-ratio));
+  }
+
+  .pk-dot-matrix__dot {
+    width: var(--pk-dot-matrix-dot);
+    height: var(--pk-dot-matrix-dot);
+    border-radius: calc(infinity * 1px);
+    transition-property: background-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .pk-dot-matrix__dot--twinkle {
+    animation: pk-dot-matrix-twinkle 2.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-dot-matrix__dot {
+      transition-property: none;
+    }
+
+    .pk-dot-matrix__dot--twinkle {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-dot-matrix-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

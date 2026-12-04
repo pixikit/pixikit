@@ -1,0 +1,39 @@
+@layer components {
+  .pk-spotlight-text {
+    position: relative;
+    width: 100%;
+    font-size: calc(var(--pk-spotlight-text-size) * var(--pk-spotlight-text-fit, 1));
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .pk-spotlight-text__line {
+    position: relative;
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    will-change: transform;
+  }
+
+  .pk-spotlight-text__outline {
+    display: block;
+  }
+
+  .pk-spotlight-text__ink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transition-property: opacity;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  @media (hover: none) {
+    .pk-spotlight-text__ink {
+      display: none;
+    }
+  }
+}

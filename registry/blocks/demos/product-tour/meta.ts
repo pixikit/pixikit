@@ -1,0 +1,113 @@
+import type { ItemMeta } from '../../../types';
+
+export default {
+  name: 'demos-product-tour',
+  title: 'Product Tour',
+  label: 'Product Tour',
+  description:
+    'Steps on the left play one after another, each with its own animated screen in a dark window. A click or key press ends the tour and hands it to the visitor.',
+  kind: 'block',
+  category: 'demos',
+  categories: ['demos'],
+  access: 'free',
+  order: 0,
+  prompt:
+    'Use <ProductTour /> to walk a visitor through how a product works in three to five steps. Pass steps as "Label: description" strings and screens as one string per step with lines split by ";": lines ending "NN%" draw bars, lines ending "[Badge]" a list with badges, else terminal lines ("$ " a command, "✓" a result). Pass a step object instead when a screen needs custom content or its own duration. Set stepDuration to pace the tour, screenHeight for the window, windowTitle to the project or app name, and accentColor to the brand colour.',
+  dependencies: [],
+  registryDependencies: [],
+  files: [{ source: 'product-tour.tsx', target: 'components/marketing/demos/product-tour.tsx' }],
+  component: 'ProductTour',
+  props: [
+    {
+      name: 'steps',
+      type: '(string | ProductTourStep)[]',
+      optional: true,
+      description:
+        'The steps, a tab each. A string is "Label: description" and takes its screen from screens; an object carries its own screen (terminal, list, bars or your own content).',
+      default: [
+        'Connect: Point it at your project.',
+        'Review: See what needs you first.',
+        'Ship: Roll it out and watch it land.',
+      ],
+      control: { type: 'list' },
+    },
+    {
+      name: 'screens',
+      type: 'string[]',
+      optional: true,
+      description:
+        'One screen per string step, lines split by ";". Lines ending "NN%" draw bars, lines ending "[Badge]" a list with badges, anything else terminal lines ("$ " a command, "✓" a result).',
+      default: [
+        '$ connect ./my-app; reading the project; found 3 services and 2 workers; ✓ ready',
+        'checkout-service [Now]; image-worker [Soon]; search-api [Plan]; docs-site [Fine]',
+        'checkout 100%; images 72%; search 46%; ✓ every check passing',
+      ],
+      control: { type: 'list' },
+    },
+    {
+      name: 'stepDuration',
+      type: 'number',
+      optional: true,
+      description: "How long each step stays while the tour plays, in ms; a step's own duration wins.",
+      default: 4500,
+      control: { type: 'slider', min: 1500, max: 12000, step: 250, unit: 'ms' },
+    },
+    {
+      name: 'screenHeight',
+      type: 'number',
+      optional: true,
+      description: "The least height of the window's screen, in px.",
+      default: 260,
+      control: { type: 'slider', min: 120, max: 600, step: 10, unit: 'px' },
+    },
+    {
+      name: 'autoPlay',
+      type: 'boolean',
+      optional: true,
+      description: 'Play the steps one after another once the section is on screen.',
+      default: true,
+      control: { type: 'switch' },
+    },
+    {
+      name: 'loop',
+      type: 'boolean',
+      optional: true,
+      description: 'Start again from the first step after the last one.',
+      default: true,
+      control: { type: 'switch' },
+    },
+    {
+      name: 'windowTitle',
+      type: 'string',
+      optional: true,
+      description: "The words in the window's title bar.",
+      default: 'my-app',
+      control: { type: 'text' },
+    },
+    {
+      name: 'accentColor',
+      type: 'string',
+      optional: true,
+      description: 'The progress bar, the active tab and the bars.',
+      default: '#7c3aed',
+      control: { type: 'color' },
+    },
+    {
+      name: 'title',
+      type: 'string',
+      optional: true,
+      description: 'The heading above the tour.',
+      default: 'See it work, step by step',
+      control: { type: 'text' },
+    },
+    {
+      name: 'description',
+      type: 'string',
+      optional: true,
+      description: 'The line under the heading.',
+      default: 'Each step plays its own screen. Pick one to take over the tour.',
+      control: { type: 'text' },
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;

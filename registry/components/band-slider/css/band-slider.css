@@ -1,0 +1,117 @@
+@layer components {
+  .pk-band-slider {
+    width: 100%;
+    max-width: var(--bs-width);
+  }
+
+  .pk-band-slider__control {
+    position: relative;
+    height: calc(var(--bs-thumb) + 8px);
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .pk-band-slider__track {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    display: flex;
+    gap: calc(var(--bs-track) * 0.5 + 2px);
+    transform: translateY(-50%);
+  }
+
+  .pk-band-slider__band {
+    position: relative;
+    flex: 1 1 0%;
+    height: var(--bs-track);
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--border);
+  }
+
+  .pk-band-slider__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    background: var(--foreground);
+  }
+
+  .pk-band-slider__fill--active {
+    background: var(--bs-accent);
+  }
+
+  .pk-band-slider__fill--glide {
+    transition: width 300ms ease-out;
+  }
+
+  .pk-band-slider__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pk-band-slider__thumb {
+    position: absolute;
+    top: 50%;
+    width: var(--bs-thumb);
+    height: var(--bs-thumb);
+    border: 3px solid var(--bs-accent);
+    border-radius: 9999px;
+    background: var(--background);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .pk-band-slider__thumb--glide {
+    transition: inset-inline-start 300ms ease-out;
+  }
+
+  [dir='rtl'] .pk-band-slider__thumb {
+    transform: translate(50%, -50%);
+  }
+
+  .pk-band-slider__input:focus-visible + .pk-band-slider__thumb {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+
+  .pk-band-slider__labels {
+    display: grid;
+    gap: calc(var(--bs-track) * 0.5 + 2px);
+    margin: 0.625rem 0 0;
+    padding: 0;
+    font-size: var(--bs-size);
+    list-style: none;
+  }
+
+  .pk-band-slider__label {
+    display: block;
+    min-width: 0;
+    height: 2.2em;
+    padding: 0 0.4em;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.55em;
+    background: var(--card);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 500;
+    line-height: calc(2.2em - 2px);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+
+  .pk-band-slider__label--active {
+    border-color: var(--bs-accent);
+    background: var(--bs-accent);
+    color: #fff;
+  }
+}

@@ -1,0 +1,85 @@
+import type { ItemMeta } from '../../../types';
+
+export default {
+  name: 'demos-steps-rail',
+  title: 'Steps Rail',
+  label: 'Steps Rail',
+  description:
+    'Numbered steps on a rail: each node pops and lights, the rail grows to the next and its card fades up, in order, once in view. Each step can hold a small drawn screen. Runs down the left on a phone.',
+  kind: 'block',
+  category: 'demos',
+  categories: ['demos'],
+  access: 'free',
+  order: 1,
+  prompt:
+    'Use <StepsRail /> for a "how it works" or onboarding section of three to five steps. Give each step as a "Title: description" string (the built-in drawings follow in turn: form, picker, checkout, console), or as an object with title, description and art (one of those drawing names or your own small ReactNode drawing). Set artHeight for taller or shorter drawings. Set accentColor to the brand colour, stepDelay to pace the sequence, and playOn to view (plays once on screen, replays on hover) or hover.',
+  dependencies: [],
+  registryDependencies: [],
+  files: [{ source: 'steps-rail.tsx', target: 'components/marketing/demos/steps-rail.tsx' }],
+  component: 'StepsRail',
+  props: [
+    {
+      name: 'steps',
+      type: '(string | StepsRailStep)[]',
+      optional: true,
+      description:
+        "The steps in order, a numbered node and a card each. A string is `Title: description` and takes the built-in drawings in turn; an object can set its art to 'form', 'picker', 'checkout', 'console' or your own content.",
+      default: [
+        'Sign in: One account for every tool.',
+        'Choose: Pick a plan and a region.',
+        'Pay: Check out in one short step.',
+        'Go live: Your console is ready to use.',
+      ],
+      control: { type: 'list' },
+    },
+    {
+      name: 'artHeight',
+      type: 'number',
+      optional: true,
+      description: "The height of each step's drawing, in px.",
+      default: 190,
+      control: { type: 'slider', min: 120, max: 360, step: 5, unit: 'px' },
+    },
+    {
+      name: 'stepDelay',
+      type: 'number',
+      optional: true,
+      description: 'The time between one step lighting and the next, in ms.',
+      default: 900,
+      control: { type: 'slider', min: 300, max: 2000, step: 100, unit: 'ms' },
+    },
+    {
+      name: 'accentColor',
+      type: 'string',
+      optional: true,
+      description: "The nodes, the rail and the drawings' buttons.",
+      default: '#7c3aed',
+      control: { type: 'color' },
+    },
+    {
+      name: 'playOn',
+      type: "'view' | 'hover'",
+      optional: true,
+      description: 'Play once on screen and replay on hover, or play only when the pointer comes over the rail.',
+      default: 'view',
+      control: { type: 'select', options: ['view', 'hover'] },
+    },
+    {
+      name: 'title',
+      type: 'string',
+      optional: true,
+      description: 'The heading above the steps.',
+      default: 'From sign-up to live in four steps',
+      control: { type: 'text' },
+    },
+    {
+      name: 'description',
+      type: 'string',
+      optional: true,
+      description: 'The line under the heading.',
+      default: 'Each step lights up as the one before it finishes.',
+      control: { type: 'text' },
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;
